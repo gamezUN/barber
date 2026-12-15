@@ -133,7 +133,10 @@ GMZ.ui = (function () {
         el('div', {},
           el('a', { href: root + 'pages/admin/login.html' }, 'Acceso del equipo'),
           config.business.isDemo && el('p', { class: 'muted' },
-            'Demostración con datos ficticios. Las citas se guardan solo en este navegador.'))));
+            'Demostración con datos ficticios. Las citas se guardan solo en este navegador.'))),
+        el('p', { class: 'wrap credit' }, 'Diseño y desarrollo ',
+          el('a', { href: 'https://gamezun.github.io/Gamez.web/', target: '_blank', rel: 'noopener' },
+            'GMZ Digital Solutions')));
     }
     document.title = document.title.replace('%s', config.business.name);
     document.querySelectorAll('[data-business]').forEach((n) => {
