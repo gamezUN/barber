@@ -1,0 +1,10 @@
+.price-list { border-top: 1px solid var(--line); }
+.price-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.price-row > div { grid-column: 1 / -1; }
+.price-row__time { color: var(--muted); }
+.price-row__price { justify-self: end; font-size: 1.3rem; font-weight: 750; font-stretch: 115%; font-variant-numeric: tabular-nums; }
+.price-row .btn { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .price-row { grid-template-columns: 1fr 80px 100px auto; }
+  .price-row > div, .price-row .btn { grid-column: auto; }
+}

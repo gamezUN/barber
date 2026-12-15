@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b24">
+  <meta name="description" content="Elige servicio, barbero, fecha y horario.">
+  <title>Reservar | %s</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body data-root="../" data-page="booking">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header data-header></header>
+  <main id="contenido" class="wrap page page--narrow">
+    <h1>Reserva tu cita</h1>
+    <form data-booking novalidate>
+      <fieldset class="step">
+        <legend>1. Servicio</legend>
+        <div class="option-list" data-service-options></div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>2. Barbero</legend>
+        <div class="option-grid" data-barber-options></div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>3. Fecha y horario</legend>
+        <div class="date-strip" data-dates></div>
+        <div data-slots aria-live="polite"></div>
+      </fieldset>
+      <fieldset class="step">
+        <legend>4. Tus datos</legend>
+        <label class="field">Nombre
+          <input name="customerName" autocomplete="name" maxlength="60">
+        </label>
+        <label class="field">WhatsApp (10 dígitos)
+          <input name="customerPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="18">
+        </label>
+        <p class="muted">Usamos tu número solo para hablar contigo sobre esta cita.</p>
+      </fieldset>
+      <p class="error" data-error role="alert" hidden></p>
+      <div class="summary">
+        <p><strong data-summary-main></strong><span data-summary-detail></span></p>
+        <button class="btn" type="submit">Enviar solicitud</button>
+      </div>
+    </form>
+  </main>
+  <footer data-footer></footer>
+  <noscript><p class="wrap">Esta página necesita JavaScript para mostrar horarios y reservar.</p></noscript>
+  <script src="../js/config.js"></script>
+  <script src="../js/availability.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/whatsapp.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

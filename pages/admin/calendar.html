@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b24">
+  <meta name="description" content="Panel del equipo.">
+  <meta name="robots" content="noindex">
+  <title>Calendario | %s</title>
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body data-root="../../" data-page="calendar">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header data-admin-header></header>
+  <main id="contenido" class="wrap page">
+    <h1 data-date-title>Calendario</h1>
+    <div class="date-nav">
+      <button type="button" class="btn btn--ghost btn--small" data-prev>Día anterior</button>
+      <input type="date" data-date aria-label="Fecha">
+      <button type="button" class="btn btn--ghost btn--small" data-next>Día siguiente</button>
+    </div>
+    <div data-calendar></div>
+    <div data-detail aria-live="polite"></div>
+    <div class="columns">
+      <section>
+        <h2>Bloquear horario</h2>
+        <form class="panel" data-block-form>
+          <label class="field">Barbero <select name="barberId"></select></label>
+          <div class="field-row">
+            <label class="field">Desde <input type="time" name="start" required step="600"></label>
+            <label class="field">Hasta <input type="time" name="end" required step="600"></label>
+          </div>
+          <label class="field">Motivo (opcional) <input name="reason" maxlength="60"></label>
+          <button class="btn" type="submit">Bloquear horario</button>
+        </form>
+      </section>
+      <section>
+        <h2>Disponibilidad</h2>
+        <label class="field">Servicio <select data-free-service></select></label>
+        <div data-free></div>
+      </section>
+    </div>
+  </main>
+  <noscript><p class="wrap">Esta página necesita JavaScript para mostrar horarios y reservar.</p></noscript>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/availability.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/whatsapp.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/calendar.js"></script>
+  <script src="../../js/admin.js"></script>
+</body>
+</html>

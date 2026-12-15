@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b24">
+  <meta name="description" content="Acceso al panel.">
+  <meta name="robots" content="noindex">
+  <title>Acceso del equipo | %s</title>
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body data-root="../../" data-page="login">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <main id="contenido" class="login">
+    <h1>Acceso del equipo</h1>
+    <p class="muted">Demostración: el acceso todavía no es seguro ni usa cuentas reales.</p>
+    <form data-login>
+      <label class="field">Quién eres
+        <select name="who"></select>
+      </label>
+      <label class="field">PIN
+        <input name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required>
+      </label>
+      <p class="muted" data-pin-hint></p>
+      <p class="error" data-error role="alert" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <a href="../../index.html">Volver al sitio</a>
+  </main>
+  <noscript><p class="wrap">Esta página necesita JavaScript para mostrar horarios y reservar.</p></noscript>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/availability.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/whatsapp.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/calendar.js"></script>
+  <script src="../../js/admin.js"></script>
+</body>
+</html>
