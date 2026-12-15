@@ -50,11 +50,11 @@ h1[data-date-title]::first-letter { text-transform: uppercase; }
 .calendar__ticks span:last-child { translate: 0 -100%; }
 .calendar__track { position: relative; background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px var(--hour)) var(--surface); }
 .calendar__off { padding: 16px; color: var(--muted); }
-.event { position: absolute; inset-inline: 3px; overflow: hidden; display: flex; flex-direction: column; padding: 3px 8px; border: 0; border-left: 4px solid; border-radius: 4px; background: #233646; color: var(--text); font: inherit; font-size: .76rem; line-height: 1.3; text-align: left; cursor: pointer; }
+.event { position: absolute; inset-inline: 3px; overflow: hidden; display: flex; flex-direction: column; padding: 3px 8px; border: 0; border-left: 4px solid; border-radius: 4px; background: #1f1c15; color: var(--text); font: inherit; font-size: .76rem; line-height: 1.3; text-align: left; cursor: pointer; }
 .event strong, .event span { flex: none; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .event--confirmada { border-color: var(--ok); }
 .event--pendiente { border-color: var(--warn); border-left-style: dashed; }
-.event--block { border-color: var(--danger); background: repeating-linear-gradient(135deg, #3a2a33 0 8px, #2c2630 8px 16px); }
+.event--block { border-color: var(--danger); background: repeating-linear-gradient(135deg, #2e1c19 0 8px, #201715 8px 16px); }
 .event--break { border-color: var(--line); background: var(--ground); color: var(--muted); cursor: default; }
 @media (max-width: 600px) {
   .calendar { grid-template-columns: 40px repeat(var(--cols), minmax(92px, 1fr)); gap: 0 4px; }

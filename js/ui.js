@@ -49,6 +49,16 @@ GMZ.ui = (function () {
     box.timer = setTimeout(() => box.classList.remove('is-visible'), action ? 9000 : 4000);
   }
 
+  // Foto del cliente; si todavía no existe, un espacio reservado con su descripción.
+  function picture(src, label, className) {
+    const box = el('div', { class: 'picture ' + (className || '') });
+    const empty = () => box.replaceChildren(
+      el('span', { class: 'picture__empty', role: 'img', 'aria-label': 'Foto pendiente: ' + label }, label));
+    if (src) box.append(el('img', { src: root + src, alt: label, loading: 'lazy', onerror: empty }));
+    else empty();
+    return box;
+  }
+
   function brand(href) {
     return el('a', { class: 'brand', href },
       el('img', { src: root + 'assets/logo/mark.svg', alt: '', width: 28, height: 28 }),
@@ -64,10 +74,24 @@ GMZ.ui = (function () {
 
     if (header) {
       header.className = 'site-header';
+      const links = el('div', { class: 'nav__links', id: 'menu' },
+        navLink('pages/services.html', 'Servicios', 'services'),
+        navLink('index.html#cortes', 'Cortes'),
+        navLink('index.html#barberos', 'Barberos'),
+        navLink('index.html#galeria', 'Galería'),
+        navLink('index.html#ubicacion', 'Ubicación'));
+      const toggle = el('button', { type: 'button', class: 'nav__toggle', 'aria-controls': 'menu',
+        'aria-expanded': 'false' }, 'Menú');
+      const setOpen = (open) => {
+        links.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
+      links.addEventListener('click', () => setOpen(false));
       header.append(el('div', { class: 'wrap site-header__inner' },
         brand(root + 'index.html'),
         el('nav', { 'aria-label': 'Principal' },
-          navLink('pages/services.html', 'Servicios', 'services'),
+          links, toggle,
           el('a', { class: 'btn btn--small', href: root + 'pages/booking.html' }, 'Reservar'))));
     }
     if (footer) {
@@ -91,5 +115,5 @@ GMZ.ui = (function () {
 
   chrome();
   return { el, root, longDate, shortDate, relativeDate, format, money, barber, service, avatar,
-           badge, toast, brand };
+           badge, toast, brand, picture };
 })();
