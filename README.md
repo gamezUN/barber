@@ -69,7 +69,7 @@ js/admin.js             Panel
 js/whatsapp.js          Enlaces wa.me y mensajes
 js/ui.js, js/site.js    Piezas compartidas; inicio, servicios y confirmación
 tests/                  node tests/availability.test.js
-assets/                 Logo, icono y tipografías Archivo y Cormorant Garamond (licencias OFL incluidas)
+assets/                 Logo, icono, ilustraciones provisionales y tipografías Fraunces y DM Sans (licencias OFL incluidas)
 ```
 
 ## Siguiente etapa: Supabase

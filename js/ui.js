@@ -65,34 +65,62 @@ GMZ.ui = (function () {
       config.business.name);
   }
 
+  function svgIcon(path) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const line = document.createElementNS(ns, 'path');
+    line.setAttribute('d', path);
+    svg.append(line);
+    return svg;
+  }
+
+  // Abierto o cerrado según el horario y la hora de la barbería.
+  function status() {
+    const { date, minutes } = A.now(config.business.timeZone);
+    for (let i = 0; i <= 7; i++) {
+      const day = A.addDays(date, i);
+      const hours = config.hours[A.weekday(day)];
+      if (!hours) continue;
+      if (i === 0 && minutes >= A.toMinutes(hours[1])) continue;
+      if (i === 0 && minutes >= A.toMinutes(hours[0])) {
+        return { open: true, title: 'Abierto ahora', detail: `Cerramos a las ${hours[1]}` };
+      }
+      const when = i === 0 ? 'hoy' : i === 1 ? 'mañana' : 'el ' + format(day, { weekday: 'long' });
+      return { open: false, title: 'Cerrado ahora', detail: `Abrimos ${when} a las ${hours[0]}` };
+    }
+    return { open: false, title: 'Cerrado', detail: '' };
+  }
+
+  function openStatus() {
+    const s = status();
+    return el('span', { class: 'pill' + (s.open ? ' is-open' : ''), title: s.detail },
+      s.open ? 'Abierto' : 'Cerrado');
+  }
+
   function chrome() {
     const page = document.body.dataset.page;
     const header = document.querySelector('[data-header]');
     const footer = document.querySelector('[data-footer]');
-    const navLink = (href, label, id) =>
-      el('a', { href: root + href, 'aria-current': page === id ? 'page' : false }, label);
-
     if (header) {
       header.className = 'site-header';
-      const links = el('div', { class: 'nav__links', id: 'menu' },
-        navLink('pages/services.html', 'Servicios', 'services'),
-        navLink('index.html#cortes', 'Cortes'),
-        navLink('index.html#barberos', 'Barberos'),
-        navLink('index.html#galeria', 'Galería'),
-        navLink('index.html#ubicacion', 'Ubicación'));
-      const toggle = el('button', { type: 'button', class: 'nav__toggle', 'aria-controls': 'menu',
-        'aria-expanded': 'false' }, 'Menú');
-      const setOpen = (open) => {
-        links.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-      };
-      toggle.addEventListener('click', () => setOpen(!links.classList.contains('is-open')));
-      links.addEventListener('click', () => setOpen(false));
       header.append(el('div', { class: 'wrap site-header__inner' },
-        brand(root + 'index.html'),
-        el('nav', { 'aria-label': 'Principal' },
-          links, toggle,
-          el('a', { class: 'btn btn--small', href: root + 'pages/booking.html' }, 'Reservar'))));
+        brand(root + 'index.html'), openStatus()));
+    }
+    // En la reservación no hay barra flotante: el resumen ocupa la parte baja.
+    if (header && page !== 'booking') {
+      const tab = (href, label, icon, id) => el('a', {
+        href: root + href, class: id === 'booking' ? 'tab tab--main' : 'tab',
+        'aria-current': page === id ? 'page' : false
+      }, svgIcon(icon), el('span', {}, label));
+      document.body.classList.add('has-tabbar');
+      document.body.append(el('nav', { class: 'tabbar', 'aria-label': 'Principal' },
+        tab('index.html', 'Inicio', 'M3 11l9-8 9 8M5 10v10h14V10', 'home'),
+        tab('pages/services.html', 'Precios', 'M6 3a3 3 0 100 6 3 3 0 000-6zM6 15a3 3 0 100 6 3 3 0 000-6zM8.5 8L20 19M8.5 16L20 5', 'services'),
+        tab('pages/booking.html', 'Reservar', 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5', 'booking'),
+        tab('index.html#galeria', 'Fotos', 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', 'gallery'),
+        tab('index.html#ubicacion', 'Mapa', 'M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 8v4', 'map')));
     }
     if (footer) {
       footer.className = 'site-footer';
@@ -115,5 +143,5 @@ GMZ.ui = (function () {
 
   chrome();
   return { el, root, longDate, shortDate, relativeDate, format, money, barber, service, avatar,
-           badge, toast, brand, picture };
+           badge, toast, brand, picture, status };
 })();

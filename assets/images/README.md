@@ -1,5 +1,7 @@
 # Fotos
 
+Los archivos `.svg` de esta carpeta son ilustraciones provisionales.
+
 Copia aquí las fotos (JPG o WebP, idealmente menos de 300 KB cada una) y escribe su ruta en `js/config.js`,
 por ejemplo `'assets/images/diego.jpg'`. Distingue mayúsculas y minúsculas.
 

@@ -51,13 +51,23 @@
           'Reservar con ' + b.name.split(' ')[0]))));
     const { business } = config;
     if (business.heroImage) {
-      document.querySelector('.hero').style.setProperty('--photo', `url("${business.heroImage}")`);
+      document.querySelector('[data-hero-image]').src = ui.root + business.heroImage;
     }
+    const now = ui.status();
+    const statusCard = document.querySelector('[data-status]');
+    statusCard.classList.toggle('is-open', now.open);
+    statusCard.append(el('strong', {}, now.title), el('span', {}, now.detail));
+    const cheapest = Math.min(...config.services.map((s) => s.price));
+    document.querySelector('[data-facts]').append(...[
+      [ui.money(cheapest), 'desde'], [config.barbers.length, 'barberos'],
+      [`${config.services[0].minutes} min`, config.services[0].name.toLowerCase()], [`${config.booking.daysAhead} días`, 'de agenda abierta']
+    ].map(([value, label]) => el('li', {}, el('b', {}, value), el('span', {}, label))));
+    document.querySelector('[data-faq]').append(...config.faq.map((f) =>
+      el('li', {}, el('h3', {}, f.title), el('p', {}, f.text))));
     document.querySelector('[data-styles]').append(...config.styles.map((s) =>
       el('li', { class: 'style-card' },
         ui.picture(s.image, s.name, 'picture--portrait'),
-        el('h3', {}, s.name),
-        el('p', { class: 'muted' }, s.description))));
+        el('div', { class: 'style-card__text' }, el('h3', {}, s.name), el('p', {}, s.description)))));
     document.querySelector('[data-gallery]').append(...config.gallery.map((g) =>
       el('li', {}, ui.picture(g.image, g.alt))));
     const place = encodeURIComponent(business.mapsQuery);
