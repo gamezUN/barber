@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b24">
+  <meta name="description" content="Reserva tu cita de barbería en línea.">
+  <title>%s | Reserva tu cita</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body data-root="" data-page="home">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header data-header></header>
+  <main id="contenido">
+    <section class="hero wrap">
+      <div>
+        <h1 data-business="headline">Tu corte, a la hora que dijiste</h1>
+        <p class="hero__intro" data-business="intro"></p>
+        <div class="actions">
+          <a class="btn" href="pages/booking.html">Reservar cita</a>
+          <a class="btn btn--ghost" href="pages/services.html">Ver precios</a>
+        </div>
+      </div>
+      <div class="board">
+        <h2>Próximos horarios libres</h2>
+        <p class="muted" data-board-caption></p>
+        <ul data-board></ul>
+      </div>
+    </section>
+    <section class="section wrap">
+      <h2>Servicios</h2>
+      <ul class="price-list" data-services></ul>
+    </section>
+    <section class="section wrap">
+      <h2>Barberos</h2>
+      <ul class="barbers" data-barbers></ul>
+    </section>
+  </main>
+  <div class="sticky-cta"><a class="btn" href="pages/booking.html">Reservar cita</a></div>
+  <footer data-footer></footer>
+  <noscript><p class="wrap">Esta página necesita JavaScript para mostrar horarios y reservar.</p></noscript>
+  <script src="js/config.js"></script>
+  <script src="js/availability.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

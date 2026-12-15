@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b24">
+  <meta name="description" content="Panel del equipo.">
+  <meta name="robots" content="noindex">
+  <title>Citas | %s</title>
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body data-root="../../" data-page="appointments">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header data-admin-header></header>
+  <main id="contenido" class="wrap page">
+    <h1>Citas</h1>
+    <div class="filters" data-filters>
+      <label class="field">Periodo
+        <select data-filter-when>
+          <option value="upcoming">Próximas</option>
+          <option value="past">Anteriores</option>
+          <option value="all">Todas</option>
+        </select>
+      </label>
+      <label class="field">Estado
+        <select data-filter-status>
+          <option value="">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="confirmada">Confirmada</option>
+          <option value="rechazada">Rechazada</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </label>
+      <label class="field">Barbero <select data-filter-barber><option value="">Todos</option></select></label>
+      <label class="field">Fecha <input type="date" data-filter-date></label>
+    </div>
+    <p class="muted" data-count aria-live="polite"></p>
+    <ul class="appointment-list" data-list></ul>
+  </main>
+  <noscript><p class="wrap">Esta página necesita JavaScript para mostrar horarios y reservar.</p></noscript>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/availability.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/whatsapp.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/calendar.js"></script>
+  <script src="../../js/admin.js"></script>
+</body>
+</html>
