@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111b24">
+  <meta name="theme-color" content="#0a0a0a">
   <meta name="description" content="Reserva tu cita de barbería en línea.">
   <title>%s | Reserva tu cita</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -15,28 +15,50 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header data-header></header>
   <main id="contenido">
-    <section class="hero wrap">
-      <div>
-        <h1 data-business="headline">Tu corte, a la hora que dijiste</h1>
-        <p class="hero__intro" data-business="intro"></p>
+    <section class="hero">
+      <div class="wrap">
+        <h1 data-business="headline">El oficio del buen corte</h1>
+        <p data-business="intro"></p>
         <div class="actions">
           <a class="btn" href="pages/booking.html">Reservar cita</a>
-          <a class="btn btn--ghost" href="pages/services.html">Ver precios</a>
+          <a class="btn btn--ghost" href="#ubicacion">Cómo llegar</a>
         </div>
       </div>
-      <div class="board">
-        <h2>Próximos horarios libres</h2>
-        <p class="muted" data-board-caption></p>
-        <ul data-board></ul>
-      </div>
+    </section>
+    <section class="about wrap">
+      <p data-business="about"></p>
     </section>
     <section class="section wrap">
       <h2>Servicios</h2>
       <ul class="price-list" data-services></ul>
     </section>
-    <section class="section wrap">
+    <section class="section wrap" id="cortes">
+      <h2>Tipos de corte</h2>
+      <ul class="styles" data-styles></ul>
+    </section>
+    <section class="section wrap" id="barberos">
       <h2>Barberos</h2>
       <ul class="barbers" data-barbers></ul>
+    </section>
+    <section class="section wrap" id="galeria">
+      <h2>Galería</h2>
+      <ul class="gallery" data-gallery></ul>
+    </section>
+    <section class="section wrap agenda">
+      <div>
+        <h2>Próximos horarios libres</h2>
+        <p class="muted" data-board-caption></p>
+      </div>
+      <ul class="board" data-board></ul>
+    </section>
+    <section class="section wrap location" id="ubicacion">
+      <div>
+        <h2>Ubicación</h2>
+        <p data-business="address"></p>
+        <dl class="hours" data-hours></dl>
+        <a class="btn btn--ghost" data-directions target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <iframe class="map" data-map title="Mapa de ubicación" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
   </main>
   <div class="sticky-cta"><a class="btn" href="pages/booking.html">Reservar cita</a></div>

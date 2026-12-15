@@ -1,6 +1,6 @@
 html { scroll-padding-bottom: 170px; }
 .step { border: 0; border-top: 1px solid var(--line); padding-block: 24px 28px; min-width: 0; }
-.step legend { float: left; width: 100%; font-size: 1.25rem; font-weight: 700; font-stretch: 112%; margin-bottom: 16px; }
+.step legend { float: left; width: 100%; font: 600 1.6rem/1.2 var(--serif); margin-bottom: 16px; }
 .step legend + * { clear: both; }
 .step .field + .field { margin-top: 14px; }
 .step > .muted { margin-top: 10px; font-size: .9rem; }

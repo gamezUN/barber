@@ -1,4 +1,4 @@
-/* Identidad: pizarra azulada y el azul del frasco desinfectante de barbería.
+/* Identidad: negro y dorado, con mucho aire y líneas finas.
    Para personalizar un cliente, cambia estas variables. */
 @font-face {
   font-family: 'Archivo';
@@ -12,18 +12,24 @@
   font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
   unicode-range: U+0100-024F, U+1E00-1EFF;
 }
+@font-face {
+  font-family: 'Cormorant';
+  src: url('../assets/fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700; font-display: swap;
+}
 :root {
-  --ground: #111b24;
-  --surface: #192632;
-  --line: #2c3d4c;
-  --text: #edf2f3;
-  --muted: #9fb0bc;
-  --accent: #7fd6e6;
-  --accent-ink: #06232b;
+  --ground: #0a0a0a;
+  --surface: #131313;
+  --line: #2a2721;
+  --text: #f1ede4;
+  --muted: #a39e93;
+  --accent: #c8a45c;
+  --accent-ink: #120e04;
+  --serif: 'Cormorant', Georgia, serif;
   --warn: #f2c879;
   --danger: #ff9b8f;
   --ok: #95dcb0;
-  --radius: 6px;
+  --radius: 2px;
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,9 +37,11 @@
 html { -webkit-text-size-adjust: 100%; }
 body { font: 400 1rem/1.55 'Archivo', system-ui, sans-serif; background: var(--ground); color: var(--text); }
 h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 750; font-stretch: 118%; letter-spacing: -.015em; }
-h2 { font-size: 1.4rem; font-weight: 700; font-stretch: 112%; }
-h3 { font-size: 1.05rem; font-weight: 650; }
+h1, h2 { font-family: var(--serif); font-weight: 500; }
+h1 { font-size: clamp(2.4rem, 6vw, 3.2rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.3rem); }
+h3 { font-size: 1.02rem; font-weight: 550; }
+section[id] { scroll-margin-top: 16px; }
 ul { list-style: none; }
 a { color: var(--accent); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -51,7 +59,7 @@ img { display: block; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
   border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-ink);
-  font: 650 1rem/1.2 inherit; font-family: inherit; text-decoration: none; cursor: pointer; text-align: center;
+  font-family: inherit; font-size: 1rem; font-weight: 550; line-height: 1.2; text-decoration: none; cursor: pointer; text-align: center;
 }
 .btn:hover { filter: brightness(1.1); }
 .btn:disabled { opacity: .5; cursor: wait; }
@@ -64,10 +72,19 @@ img { display: block; }
 
 .site-header { border-bottom: 1px solid var(--line); }
 .site-header__inner { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 12px; }
-.site-header nav { display: flex; align-items: center; gap: 20px; }
+.site-header nav, .nav__links { display: flex; align-items: center; gap: 28px; }
+.site-header { position: relative; }
+.nav__toggle { display: none; background: none; border: 0; color: var(--text); font: inherit; min-height: 44px; cursor: pointer; }
+@media (max-width: 860px) {
+  .site-header nav { gap: 14px; }
+  .nav__toggle { display: block; }
+  .nav__links { display: none; position: absolute; inset: 100% 0 auto; z-index: 15; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .nav__links.is-open { display: flex; }
+  .nav__links a { padding-block: 12px; }
+}
 .site-header nav a:not(.btn) { color: var(--text); text-decoration: none; }
 .site-header nav a[aria-current] { text-decoration: underline; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 750; font-stretch: 122%; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font: 600 1.45rem/1 var(--serif); white-space: nowrap; }
 
 .site-footer { border-top: 1px solid var(--line); padding-block: 40px 100px; font-size: .92rem; }
 .site-footer__inner { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
@@ -96,7 +113,7 @@ input:not([type=radio]), select {
   display: flex; gap: 16px; padding: 14px 18px; border-radius: var(--radius);
   background: var(--text); color: var(--ground); font-weight: 600; visibility: hidden;
 }
-.toast a { color: #05596b; }
+.toast a { color: #6b4e12; }
 .toast.is-visible { visibility: visible; }
 
 .sticky-cta { display: none; }

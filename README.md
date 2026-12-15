@@ -41,6 +41,7 @@ Haz todo en el mismo navegador. Antes de empezar, entra como administrador y pul
 | Barberos, descansos, comida | `js/config.js` → `barbers` |
 | Horario de apertura y reglas de reserva | `js/config.js` → `hours`, `booking` |
 | Colores | variables `:root` en `css/global.css` |
+| Fotos, tipos de corte, galería y mapa | `js/config.js` (ver `assets/images/README.md`) |
 | Logotipo e icono | `assets/logo/`, `assets/icons/` |
 
 El nombre «Filo Norte», los barberos, los precios y la dirección son ficticios. Cambia `business.id` por cada cliente.
@@ -68,7 +69,7 @@ js/admin.js             Panel
 js/whatsapp.js          Enlaces wa.me y mensajes
 js/ui.js, js/site.js    Piezas compartidas; inicio, servicios y confirmación
 tests/                  node tests/availability.test.js
-assets/                 Logo, icono y tipografía Archivo (licencia OFL incluida)
+assets/                 Logo, icono y tipografías Archivo y Cormorant Garamond (licencias OFL incluidas)
 ```
 
 ## Siguiente etapa: Supabase

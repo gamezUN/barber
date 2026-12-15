@@ -45,10 +45,28 @@
     document.querySelector('[data-services]').append(...serviceList());
     document.querySelector('[data-barbers]').append(...config.barbers.map((b) =>
       el('li', { class: 'barber' },
-        ui.avatar(b),
+        ui.picture(b.photo, b.name, 'picture--portrait'),
         el('div', {}, el('h3', {}, b.name), el('p', { class: 'muted' }, b.specialty)),
         el('a', { class: 'btn btn--ghost btn--small', href: bookingUrl({ barbero: b.id }) },
           'Reservar con ' + b.name.split(' ')[0]))));
+    const { business } = config;
+    if (business.heroImage) {
+      document.querySelector('.hero').style.setProperty('--photo', `url("${business.heroImage}")`);
+    }
+    document.querySelector('[data-styles]').append(...config.styles.map((s) =>
+      el('li', { class: 'style-card' },
+        ui.picture(s.image, s.name, 'picture--portrait'),
+        el('h3', {}, s.name),
+        el('p', { class: 'muted' }, s.description))));
+    document.querySelector('[data-gallery]').append(...config.gallery.map((g) =>
+      el('li', {}, ui.picture(g.image, g.alt))));
+    const place = encodeURIComponent(business.mapsQuery);
+    document.querySelector('[data-map]').src = `https://www.google.com/maps?q=${place}&hl=es&output=embed`;
+    document.querySelector('[data-directions]').href = `https://www.google.com/maps/search/?api=1&query=${place}`;
+    const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    document.querySelector('[data-hours]').append(...[1, 2, 3, 4, 5, 6, 0].flatMap((d) => [
+      el('dt', {}, days[d]),
+      el('dd', {}, config.hours[d] ? config.hours[d].join(' a ') : 'Cerrado')]));
     const list = document.querySelector('[data-board]');
     board(list);
     data.subscribe(() => board(list));
