@@ -7,7 +7,7 @@ html { scroll-padding-bottom: 170px; }
 
 .option { position: relative; display: block; cursor: pointer; }
 .option input { position: absolute; opacity: 0; pointer-events: none; }
-.option__body { display: grid; min-height: 48px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); align-content: center; }
+.option__body { display: grid; min-height: 48px; height: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; align-content: center; }
 .option:hover .option__body { border-color: var(--accent); }
 .option input:checked + .option__body { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .option input:checked + .option__body .muted { color: inherit; }
